@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.20.5.final using JasperReports Library version 6.20.5-3efcf2e67f959db3888d79f73dde2dbd7acb4f8e  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Animales" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="a56575b1-b9d9-45bf-b5be-909dd1f7bc6b">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="Ercihuellas"/>
+	<style name="Cabecera" mode="Opaque" forecolor="#FFFFFF" backcolor="#1D4196" hTextAlign="Center" hImageAlign="Center" vTextAlign="Middle" vImageAlign="Middle" fontSize="9" isBold="true"/>
+	<style name="Fila" mode="Opaque" backcolor="#FFFFFF" hTextAlign="Center" hImageAlign="Center" vTextAlign="Middle" vImageAlign="Middle" fontSize="9">
+		<box leftPadding="3" rightPadding="3">
+			<bottomPen lineWidth="0.5" lineColor="#D0D7E5"/>
+		</box>
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$V{especie_COUNT} % 2 == 0]]></conditionExpression>
+			<style backcolor="#EEF2FA"/>
+		</conditionalStyle>
+	</style>
+	<parameter name="especie" class="java.lang.String"/>
+	<queryString language="SQL">
+		<![CDATA[SELECT *
+FROM ercihuellas.animal
+WHERE  ercihuellas.animal.especie =  $P{especie} ]]>
+	</queryString>
+	<field name="id" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="id"/>
+		<property name="com.jaspersoft.studio.field.label" value="id"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="animal"/>
+	</field>
+	<field name="nombre" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="nombre"/>
+		<property name="com.jaspersoft.studio.field.label" value="nombre"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="animal"/>
+	</field>
+	<field name="especie" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="especie"/>
+		<property name="com.jaspersoft.studio.field.label" value="especie"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="animal"/>
+	</field>
+	<field name="raza" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="raza"/>
+		<property name="com.jaspersoft.studio.field.label" value="raza"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="animal"/>
+	</field>
+	<field name="fecha_nacimiento" class="java.sql.Date">
+		<property name="com.jaspersoft.studio.field.name" value="fecha_nacimiento"/>
+		<property name="com.jaspersoft.studio.field.label" value="fecha_nacimiento"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="animal"/>
+	</field>
+	<field name="sexo" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="sexo"/>
+		<property name="com.jaspersoft.studio.field.label" value="sexo"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="animal"/>
+	</field>
+	<field name="fecha_ingreso" class="java.sql.Date">
+		<property name="com.jaspersoft.studio.field.name" value="fecha_ingreso"/>
+		<property name="com.jaspersoft.studio.field.label" value="fecha_ingreso"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="animal"/>
+	</field>
+	<field name="estado" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="estado"/>
+		<property name="com.jaspersoft.studio.field.label" value="estado"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="animal"/>
+	</field>
+	<field name="notas_medicas" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="notas_medicas"/>
+		<property name="com.jaspersoft.studio.field.label" value="notas_medicas"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="animal"/>
+	</field>
+	<group name="especie" minHeightToStartNewPage="60">
+		<groupExpression><![CDATA[$F{especie}]]></groupExpression>
+		<groupHeader>
+			<band height="30">
+				<textField>
+					<reportElement mode="Opaque" x="0" y="6" width="555" height="22" forecolor="#1D4196" backcolor="#DCE5F7" uuid="df19edf2-8ec8-4963-9e0b-ca54caee3563"/>
+					<box leftPadding="8">
+						<leftPen lineWidth="4.0" lineColor="#1D4196"/>
+					</box>
+					<textElement verticalAlignment="Middle">
+						<font size="11" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["Especie: " + ($F{especie} != null ? $F{especie} : "Sin especificar")]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupHeader>
+		<groupFooter>
+			<band height="26">
+				<textField>
+					<reportElement x="355" y="4" width="200" height="18" forecolor="#1D4196" uuid="17cc8b51-2180-4634-8335-0794b9a30f53"/>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font size="9" isBold="true" isItalic="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["Total " + ($F{especie} != null ? $F{especie} : "") + ": " + $V{especie_COUNT}]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupFooter>
+	</group>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="75" splitType="Stretch">
+			<staticText>
+				<reportElement mode="Opaque" x="0" y="0" width="555" height="50" forecolor="#FFFFFF" backcolor="#1D4196" uuid="624dfb28-6f07-44c3-b774-0266b87196a6"/>
+				<box leftPadding="12"/>
+				<textElement verticalAlignment="Middle">
+					<font size="22" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Listado de Animales]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="54" width="400" height="16" forecolor="#666666" uuid="398901f4-e9ea-4ae6-93d4-47db8debf122"/>
+				<textElement verticalAlignment="Middle">
+					<font size="9" isItalic="true"/>
+				</textElement>
+				<text><![CDATA[Registro de animales agrupados por especie]]></text>
+			</staticText>
+			<textField pattern="dd/MM/yyyy">
+				<reportElement x="405" y="54" width="150" height="16" forecolor="#666666" uuid="2d59fbb7-4dd8-4f5a-86ee-88ce408f5fa6"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Fecha: " + new java.text.SimpleDateFormat("dd/MM/yyyy").format(new java.util.Date())]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<columnHeader>
+		<band height="24" splitType="Stretch">
+			<staticText>
+				<reportElement style="Cabecera" x="0" y="0" width="30" height="24" uuid="d80a6d63-e94c-4e84-ba09-a0fceb70d47a"/>
+				<text><![CDATA[ID]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Cabecera" x="30" y="0" width="65" height="24" uuid="dd993497-0928-4297-8624-68b3868332f3"/>
+				<text><![CDATA[NOMBRE]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Cabecera" x="95" y="0" width="60" height="24" uuid="6f3f6d1f-85f7-407c-bdeb-a76bd1176a29"/>
+				<text><![CDATA[ESPECIE]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Cabecera" x="155" y="0" width="70" height="24" uuid="651d3479-77f5-4cdd-bde7-9b72c7106a72"/>
+				<text><![CDATA[RAZA]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Cabecera" x="225" y="0" width="62" height="24" uuid="8c38f8f7-9f5e-497f-8e3a-8846424fffcf"/>
+				<text><![CDATA[F. NACIM.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Cabecera" x="287" y="0" width="40" height="24" uuid="fe19e41e-e5e4-427f-9a46-2a65ed85b831"/>
+				<text><![CDATA[SEXO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Cabecera" x="327" y="0" width="62" height="24" uuid="0f15a405-c329-4a4d-b1dc-77dad6d00108"/>
+				<text><![CDATA[F. INGRESO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Cabecera" x="389" y="0" width="56" height="24" uuid="f9d14d3b-8acd-4544-89fa-2348213d5059"/>
+				<text><![CDATA[ESTADO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Cabecera" x="445" y="0" width="110" height="24" uuid="39a5816b-8c72-4ff6-b55b-5030010ea7c6"/>
+				<text><![CDATA[NOTAS MÉDICAS]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="22" splitType="Prevent">
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement style="Fila" stretchType="RelativeToTallestObject" x="0" y="0" width="30" height="22" uuid="9788aaed-0faf-4045-b1ae-bf631179d186"/>
+				<textFieldExpression><![CDATA[$F{id}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement style="Fila" stretchType="RelativeToTallestObject" x="30" y="0" width="65" height="22" uuid="25f83f3b-9463-4365-84a8-cd0aa487ad28"/>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nombre}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement style="Fila" stretchType="RelativeToTallestObject" x="95" y="0" width="60" height="22" uuid="882ad8b4-e72c-4882-83c7-2798c585a95a"/>
+				<textFieldExpression><![CDATA[$F{especie}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement style="Fila" stretchType="RelativeToTallestObject" x="155" y="0" width="70" height="22" uuid="6a177505-d6ec-44ab-810b-1302a2af28d1"/>
+				<textFieldExpression><![CDATA[$F{raza}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight" pattern="dd/MM/yyyy" isBlankWhenNull="true">
+				<reportElement style="Fila" stretchType="RelativeToTallestObject" x="225" y="0" width="62" height="22" uuid="85eda11f-0396-49a9-8f56-ee26b0baa3ce"/>
+				<textFieldExpression><![CDATA[$F{fecha_nacimiento}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement style="Fila" stretchType="RelativeToTallestObject" x="287" y="0" width="40" height="22" uuid="96645906-4b17-44e0-bf14-73ba7268cf3a"/>
+				<textFieldExpression><![CDATA[$F{sexo}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight" pattern="dd/MM/yyyy" isBlankWhenNull="true">
+				<reportElement style="Fila" stretchType="RelativeToTallestObject" x="327" y="0" width="62" height="22" uuid="e578c789-6fef-468d-a013-033e8ef2dc29"/>
+				<textFieldExpression><![CDATA[$F{fecha_ingreso}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement style="Fila" stretchType="RelativeToTallestObject" x="389" y="0" width="56" height="22" uuid="b3ba19e0-2583-4cb7-8063-0ca6d96dabdf"/>
+				<textFieldExpression><![CDATA[$F{estado}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement style="Fila" stretchType="RelativeToTallestObject" x="445" y="0" width="110" height="22" uuid="13a31a46-e00c-43b2-8210-e520d6633c05"/>
+				<textElement textAlignment="Left"/>
+				<textFieldExpression><![CDATA[$F{notas_medicas}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="30" splitType="Stretch">
+			<line>
+				<reportElement x="0" y="4" width="555" height="1" forecolor="#1D4196" uuid="852a03ec-0154-4cbd-8d6e-212f0dc7e01d"/>
+			</line>
+			<textField>
+				<reportElement x="0" y="8" width="400" height="16" forecolor="#666666" uuid="af0cb2d8-1a19-4c09-b696-8d7a5ae9f248"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Listado de Animales"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="405" y="8" width="100" height="16" forecolor="#666666" uuid="49a155fe-8150-4a7c-8704-ef94ad112223"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Página " + $V{PAGE_NUMBER} + " de"]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Report">
+				<reportElement x="507" y="8" width="48" height="16" forecolor="#666666" uuid="5ae67342-17c2-46c5-ba52-8a5a63e219ca"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[" " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+	<summary>
+		<band height="40" splitType="Stretch">
+			<textField>
+				<reportElement mode="Opaque" x="355" y="10" width="200" height="24" forecolor="#FFFFFF" backcolor="#1D4196" uuid="92f5e6ca-35aa-42d6-80d1-0216b9beca0b"/>
+				<box rightPadding="8"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Total de animales: " + $V{REPORT_COUNT}]]></textFieldExpression>
+			</textField>
+		</band>
+	</summary>
+</jasperReport>
