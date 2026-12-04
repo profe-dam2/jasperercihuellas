@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.20.5.final using JasperReports Library version 6.20.5-3efcf2e67f959db3888d79f73dde2dbd7acb4f8e  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="FotosAnimal" columnCount="2" printOrder="Horizontal" pageWidth="300" pageHeight="150" columnWidth="150" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="71a5ff8d-e30c-46fe-8d0e-b230cb3a925e">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="Ercihuellas"/>
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<parameter name="id_animal" class="java.lang.Integer"/>
+	<queryString>
+		<![CDATA[SELECT *
+FROM ercihuellas.animal_foto
+WHERE ercihuellas.animal_foto.id_animal =  $P{id_animal} ]]>
+	</queryString>
+	<field name="id" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="id"/>
+		<property name="com.jaspersoft.studio.field.label" value="id"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="animal_foto"/>
+	</field>
+	<field name="id_animal" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="id_animal"/>
+		<property name="com.jaspersoft.studio.field.label" value="id_animal"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="animal_foto"/>
+	</field>
+	<field name="url_foto" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="url_foto"/>
+		<property name="com.jaspersoft.studio.field.label" value="url_foto"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="animal_foto"/>
+	</field>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<detail>
+		<band height="125" splitType="Stretch">
+			<image>
+				<reportElement x="0" y="0" width="150" height="120" uuid="30251abd-ae13-4411-a350-0e9579e2d91a"/>
+				<imageExpression><![CDATA[$F{url_foto}]]></imageExpression>
+			</image>
+		</band>
+	</detail>
+</jasperReport>
